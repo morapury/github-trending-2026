@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 热门开源项目 2026 | 最近两月新星</title>
+    <meta name="description" content="发现最近两个月 GitHub 上最热门的开源项目，星标超过1000的新兴项目集合">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🚀</span>
+                    <h1>GitHub 热门新星</h1>
+                </div>
+                <p class="subtitle">最近两个月 · 星标 > 1000 · 开源项目精选</p>
+            </div>
+            
+            <!-- 搜索框 -->
+            <div class="search-container">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="搜索项目名称或描述..." autocomplete="off">
+                    <button class="clear-btn" id="clearBtn" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalCount">206</span>
+                    <span class="stat-label">个项目</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="filteredCount">206</span>
+                    <span class="stat-label">当前展示</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">2026.02</span>
+                    <span class="stat-label">更新时间</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 筛选区 -->
+        <section class="filters">
+            <!-- 分类筛选 -->
+            <div class="filter-group">
+                <h3 class="filter-title">📁 分类</h3>
+                <div class="filter-tags" id="categoryFilters">
+                    <button class="filter-tag active" data-category="all">全部</button>
+                    <button class="filter-tag" data-category="ai">🤖 AI/ML</button>
+                    <button class="filter-tag" data-category="devtools">🛠️ 开发工具</button>
+                    <button class="filter-tag" data-category="web">🌐 Web开发</button>
+                    <button class="filter-tag" data-category="mobile">📱 移动端</button>
+                    <button class="filter-tag" data-category="security">🔒 安全</button>
+                    <button class="filter-tag" data-category="game">🎮 游戏</button>
+                    <button class="filter-tag" data-category="data">📊 数据</button>
+                    <button class="filter-tag" data-category="design">🎨 设计</button>
+                    <button class="filter-tag" data-category="other">⚙️ 其他</button>
+                </div>
+            </div>
+
+            <!-- 语言筛选 -->
+            <div class="filter-group">
+                <h3 class="filter-title">🔤 编程语言</h3>
+                <div class="filter-tags" id="languageFilters">
+                    <button class="filter-tag active" data-language="all">全部</button>
+                </div>
+            </div>
+
+            <!-- 排序 -->
+            <div class="filter-group">
+                <h3 class="filter-title">📊 排序</h3>
+                <div class="filter-tags">
+                    <button class="filter-tag active" data-sort="stars">⭐ 星标数</button>
+                    <button class="filter-tag" data-sort="date">📅 创建时间</button>
+                    <button class="filter-tag" data-sort="name">🔤 名称</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目列表 -->
+        <main class="projects-grid" id="projectsGrid">
+            <!-- 项目卡片将由 JavaScript 动态生成 -->
+        </main>
+
+        <!-- 加载中 -->
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>正在加载项目...</p>
+        </div>
+
+        <!-- 无结果 -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <span class="no-results-icon">🔍</span>
+            <p>没有找到匹配的项目</p>
+            <button class="reset-btn" id="resetBtn">重置筛选</button>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>数据来源：GitHub API · 最后更新：2026年2月4日</p>
+            <p>筛选条件：创建于 2025年12月4日 之后 · 星标数 > 1000</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
